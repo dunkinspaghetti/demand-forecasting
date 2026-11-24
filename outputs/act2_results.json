@@ -1,0 +1,43 @@
+{
+ "snaive_364_mae": 8.353695652173911,
+ "smooth_growth_mae": 7.0941499502535,
+ "lgbm_mae": 5.789352223620876,
+ "variant": "ratio_l1",
+ "rounds": 100,
+ "lgbm_wins_vs_snaive": 500,
+ "lgbm_wins_vs_smooth": 497,
+ "mae_7day_origin": 5.77845967599638,
+ "floor": 5.735573134025171,
+ "val_table": {
+  "100": {
+   "raw_poisson": 6.4568,
+   "raw_l1": 5.9787,
+   "ratio_l1": 5.6761
+  },
+  "200": {
+   "raw_poisson": 5.9677,
+   "raw_l1": 5.878,
+   "ratio_l1": 5.6803
+  },
+  "300": {
+   "raw_poisson": 5.8972,
+   "raw_l1": 5.8463,
+   "ratio_l1": 5.6843
+  },
+  "400": {
+   "raw_poisson": 5.8605,
+   "raw_l1": 5.8362,
+   "ratio_l1": 5.687
+  },
+  "600": {
+   "raw_poisson": 5.8288,
+   "raw_l1": 5.8316,
+   "ratio_l1": 5.6933
+  },
+  "800": {
+   "raw_poisson": 5.8175,
+   "raw_l1": 5.8292,
+   "ratio_l1": 5.6982
+  }
+ }
+}
