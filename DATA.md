@@ -22,3 +22,10 @@ Expected file: columns date, store, item, sales; 913,000 rows; 10 stores; 50 ite
 Act 1 (2026-11-21): mean MAE on the holdout, seasonal naive 364 8.35, training mean 10.19, seasonal naive 7 12.02, last value 17.20.
 
 Act 2 (2026-11-24): one global LightGBM, every feature at least 92 days old, set-up chosen on 2016-10-01 to 2016-12-31. Holdout mean MAE 5.79 against 8.35 (seasonal naive 364) and 7.09 (smoothed last year times growth); lower than seasonal naive 364 on 500 of 500 series. Rough Poisson noise floor 5.74 (an assumption). A 7-day origin scored 5.78.
+
+## Act 3 (2026-12-01)
+
+- Decision: a weekly order per store and item, Monday to Sunday, no stock carried over. Holdout 2017-10-02 to 2017-12-31 (13 whole weeks; Sunday 2017-10-01 dropped). Buffer fixed on 2016-10-03 to 2016-12-25 (12 weeks).
+- Cost ratios of a unit short to a unit left over (1 to 1, 3 to 1, 9 to 1) and a 20 percent censoring factor are assumptions. The data has no price, margin, waste or stock.
+- Tiers (low, middle, high) cut on mean daily sales to 2016-09-30. The Act 2 set-up (ratio target, absolute-error loss, 100 rounds) is read from `outputs/act2_results.json` and not re-chosen.
+- Lead times of 7, 28, 56 and 92 days: one retrain each on the same set-up; the 2016 ratio tables are rebuilt per lead time.
