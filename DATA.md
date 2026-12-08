@@ -2,7 +2,7 @@
 
 Source: Kaggle, Store Item Demand Forecasting Challenge, https://www.kaggle.com/competitions/demand-forecasting-kernels-only
 Licence: Kaggle competition rules. The data is not redistributed here.
-Downloaded: (fill in the date when you download it)
+Downloaded: 2026-11 (local copy used for all runs; the file is not committed)
 
 Download `train.csv` into `data/train.csv` (a Kaggle login is needed and the competition rules must be accepted once). Do not commit it.
 
@@ -25,7 +25,12 @@ Act 2 (2026-11-24): one global LightGBM, every feature at least 92 days old, set
 
 ## Act 3 (2026-12-01)
 
+Honesty note: all cost ratios (1 to 1, 3 to 1, 9 to 1) and the 1.2 censoring factor are assumed, not measured. Act 3 daily MAE (5.78 model, 7.08 smooth, 8.34 snaive 364) is on the 13 whole weeks and differs slightly from the 92-day Act 2 figures (5.79, 7.09, 8.35).
+
+
 - Decision: a weekly order per store and item, Monday to Sunday, no stock carried over. Holdout 2017-10-02 to 2017-12-31 (13 whole weeks; Sunday 2017-10-01 dropped). Buffer fixed on 2016-10-03 to 2016-12-25 (12 weeks).
 - Cost ratios of a unit short to a unit left over (1 to 1, 3 to 1, 9 to 1) and a 20 percent censoring factor are assumptions. The data has no price, margin, waste or stock.
 - Tiers (low, middle, high) cut on mean daily sales to 2016-09-30. The Act 2 set-up (ratio target, absolute-error loss, 100 rounds) is read from `outputs/act2_results.json` and not re-chosen.
 - Lead times of 7, 28, 56 and 92 days: one retrain each on the same set-up; the 2016 ratio tables are rebuilt per lead time.
+- Results: 80 percent interval coverage on 2017 is 81.9 (model), 80.2 (smooth), 74.0 (seasonal naive 364). The model keeps at least a 21.6 percent cost saving over the smooth benchmark at every lead time tested (7 to 92 days); nothing beyond 92 days was tested. Full numbers are in `outputs/act3_results.json`.
+- Re-run check (2026-12-08): the three notebooks were re-executed from a clean copy against the local `train.csv`; `outputs/act2_results.json` and `outputs/act3_results.json` came out identical to the committed ones.
